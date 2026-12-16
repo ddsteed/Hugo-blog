@@ -23,8 +23,9 @@
   {{ end }}
 {{ end }}
 
-{{/* KaTeX 按需加载（现状保留） */}}
-{{ $shouldLoadMath := or .Site.Params.article.math .Params.math }}
+{{/* KaTeX 按需加载：正文含公式定界符（$$、\[、\(）或页面显式 math=true 才注入 */}}
+{{ $hasMathDelim := or (findRE `\$\$` .Content) (findRE `\\\[` .Content) (findRE `\\\(` .Content) }}
+{{ $shouldLoadMath := or .Params.math $hasMathDelim }}
 {{ if $shouldLoadMath }}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 {{ $katexCSS := resources.Get "css/katex.css" }}

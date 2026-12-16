@@ -112,7 +112,8 @@ defaultContentLanguage = "zh-cn"
   # 文章页面配置
   [params.article]
     headingAnchor = false
-    math = true
+    # KaTeX 按需加载：模板自动探测正文公式定界符（head/footer partial），此项不再全局强制
+    math = false
     toc = true
     readingTime = true
     wordcount = true
