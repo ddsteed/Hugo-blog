@@ -1,0 +1,32 @@
+/* Paper 设计 token — lizheng.ai 风格 */
+:root {
+  color-scheme: light;
+
+  /* 色：米纸 × 墨 × 森林绿 */
+  --paper-bg: #fbf9f5;
+  --paper-card: #fefdfc;
+  --ink-primary: #17151d;
+  --ink-secondary: #4b4238;
+  --forest-primary: #238343;
+  --forest-link: #007a3a;
+  --forest-deep: #0f3d23;
+  --forest-night: #082e27;
+  --forest-pale: #e8efe5;
+  --paper-on-dark: #f8f1e4;
+  --border-soft: #ede7da;
+  --border-default: #e2ddd1;
+  --ivory: #f8f5ee;
+  --sand: #efe9dc;
+
+  /* 字体 */
+  --font-body: "Noto Serif SC Variable", "Songti SC", STSong, SimSun, serif;
+  --font-ui: "Geist Variable", system-ui, -apple-system, sans-serif;
+  --font-editorial: "Source Serif 4 Variable", Georgia, serif;
+  --font-mono: "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+
+  /* 布局 */
+  --content-width: 700px;
+  --site-width: 1140px;
+  --radius-small: 3px;
+  --header-height: 64px;
+}

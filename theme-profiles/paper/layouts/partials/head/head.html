@@ -1,0 +1,26 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+<link rel="icon" href="{{ .Site.Params.favicon | relURL }}">
+
+{{/* Paper 设计系统：css.Build 打包 + 生产指纹 */}}
+{{ $cssOpts := dict "minify" (not hugo.IsDevelopment) }}
+{{ with resources.Get "css/paper/main.css" | css.Build $cssOpts }}
+  {{ if hugo.IsDevelopment }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{ else }}
+    {{ with . | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{/* KaTeX 按需加载（现状保留） */}}
+{{ $shouldLoadMath := or .Site.Params.article.math .Params.math }}
+{{ if $shouldLoadMath }}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+{{ $katexCSS := resources.Get "css/katex.css" }}
+{{ $katexStyle := $katexCSS | resources.Minify | resources.Fingerprint }}
+<link rel="stylesheet" href="{{ $katexStyle.RelPermalink }}">
+{{ end }}
