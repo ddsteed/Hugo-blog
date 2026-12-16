@@ -1,0 +1,5 @@
+/* Paper 响应式通用微调（页面级断点在各页面文件内） */
+@media (max-width: 639px) {
+  body { font-size: 16px; line-height: 1.8; }
+  ::selection { background: var(--forest-pale); }
+}
