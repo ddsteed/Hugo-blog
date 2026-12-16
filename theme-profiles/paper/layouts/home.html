@@ -36,8 +36,9 @@
                             {{ .Date.Format "Jan 02 · 2006" }}
                         </time>
                         <h3 class="entry-title">{{ .Title }}</h3>
-                        {{ with .Description }}
-                        <p class="entry-summary">{{ . }}</p>
+                        {{ $summary := .Description | default .Summary }}
+                        {{ with $summary }}
+                        <p class="entry-summary">{{ $summary | plainify | chomp }}</p>
                         {{ end }}
                         <p class="entry-meta">
                             {{ with .Params.categories }}{{ range . }}<span class="entry-cat">{{ . }}</span>{{ end }}{{ end }}
