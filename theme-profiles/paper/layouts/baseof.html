@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Lang }}">
+<head>
+    {{ partial "head/head.html" . }}
+</head>
+<body>
+    <nav class="site-nav">
+        <div class="nav-container">
+            <a href="/" class="site-brand">
+                <span class="brand-mark">港</span>
+                <span class="brand-text">{{ .Site.Title }}</span>
+            </a>
+            <div class="nav-menu" id="nav-menu">
+                {{ range .Site.Menus.main }}
+                <a href="{{ .URL }}" class="nav-link">{{ .Name }}</a>
+                {{ end }}
+            </div>
+            <button class="hamburger" id="hamburger-btn" aria-label="打开菜单">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="site-main">
+        {{ block "main" . }}{{ end }}
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p class="footer-copy">&copy; 2012–{{ now.Year }} {{ .Site.Title }}</p>
+            <p class="footer-meta">
+                <a href="/index.xml">RSS</a>
+                <span class="footer-sep">·</span>
+                <a href="https://github.com/ddsteed">GitHub</a>
+            </p>
+        </div>
+    </footer>
+
+    {{ partial "footer/custom.html" . }}
+</body>
+</html>

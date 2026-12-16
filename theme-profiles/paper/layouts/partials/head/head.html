@@ -16,6 +16,13 @@
   {{ end }}
 {{ end }}
 
+{{/* JetBrains Mono 自托管声明：走 Minify 管线（css.Build 的 esbuild 会解析 /fonts 绝对路径致构建失败） */}}
+{{ with resources.Get "css/paper/fonts.css" }}
+  {{ with . | resources.Minify | resources.Fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+  {{ end }}
+{{ end }}
+
 {{/* KaTeX 按需加载（现状保留） */}}
 {{ $shouldLoadMath := or .Site.Params.article.math .Params.math }}
 {{ if $shouldLoadMath }}
