@@ -1,0 +1,21 @@
+{
+  "name": "hugo.stack",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource-variable/geist": "5.3.1",
+    "@fontsource-variable/noto-serif-sc": "5.3.2",
+    "@fontsource-variable/source-serif-4": "5.3.2"
+  }
+}
