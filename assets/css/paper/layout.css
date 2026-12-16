@@ -1,4 +1,8 @@
 /* Paper 布局：导航 / 容器 / Footer */
+
+/* 通栏前提：清掉 UA 默认 8px，Task 6 Hero 深绿渐变才不露白边 */
+body { margin: 0; }
+
 .site-nav {
   position: sticky;
   top: 0;
