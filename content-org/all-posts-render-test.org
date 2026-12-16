@@ -1,0 +1,71 @@
+#+hugo_base_dir: ../
+#+hugo_section: /post/
+#+options: author:nil
+#+options: ^:nil
+#+options: tex:t
+#+startup: inlineimages
+#+hugo: draft: true
+
+* TODO 渲染测试：全元素验收                                             :@测试:
+CLOSED: [2026-12-16 Tue 22:00]
+:PROPERTIES:
+:EXPORT_FILE_NAME: render-test-full
+:END:
+** 中文长标题与多级标题
+这是一段包含*粗体*、/斜体/、~代码~与=删除线字面=的中文正文，混排 English words 与数字 42。
+*** 三级标题样例
+h3 用于 TOC 第二层与字号分级验证。
+**** 四级标题样例
+h4 是正文最深层级，字号仅比正文略小。
+** 行内与独立公式
+行内质能关系 $E = mc^2$，以及独立公式：
+\[
+\int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}
+\]
+** 多行公式与矩阵
+$$
+\begin{pmatrix} a & b \\ c & d \end{pmatrix}
+\begin{pmatrix} x \\ y \end{pmatrix} =
+\begin{pmatrix} ax+by \\ cx+dy \end{pmatrix}
+$$
+** 代码块与行号
+#+begin_src python :lineNumbers yes
+def harbour(name: str) -> str:
+    """返回问候语。"""
+    return f"欢迎来到 {name}"
+#+end_src
+** 图片与说明
+#+caption: 一只狐狸
+#+attr_html: :alt 一只狐狸
+[[/img/fox.png]]
+** 表格与嵌套列表
+| 概念 | 含义 | 示例 |
+|---+---+---|
+| 眉题 | 小字大写字距 | RECENT POSTS |
+
+| 序号 | 概念 | 含义 | 示例 | 备注 | 来源 |
+|---+---+---+---+---+---|
+| 1 | 眉题 | 小字大写字距 | RECENT POSTS | 首页文章卡片上方的小标题 | lizheng.ai 首页 |
+| 2 | 脚注 | 页尾补充说明 | 见本文脚注 | 可点击跳转往返 | org-mode 导出 |
+| 3 | 哈希 | SHA-256 示例 | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 | 空字符串哈希，整串无断行机会，撑出横向滚动 | Hugo 官方文档 |
+
+- 一层
+  - 二层嵌套
+    - 三层嵌套
+** 引用与分隔线
+#+begin_quote
+克制的视觉比丰富的装饰更重要。
+#+end_quote
+----
+** 脚注与上下标
+水的密度是 1.0 g/cm[fn:1]，H\subscript{2}O 与 10\superscript{3}。
+[fn:1] 标准大气压下 4°C。
+** 外部链接与原始 HTML
+[[https://gohugo.io][Hugo 官网]]
+
+#+begin_details
+#+begin_summary
+点开看隐藏内容
+#+end_summary
+details 内容
+#+end_details

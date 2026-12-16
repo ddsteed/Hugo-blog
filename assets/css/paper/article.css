@@ -1,4 +1,4 @@
-/* Paper 文章页：版式骨架（渲染元素补全见 Task 9） */
+/* Paper 文章页：版式骨架 + 正文渲染元素（ox-hugo 输出全覆盖，见文件末尾） */
 .article-page {
   max-width: var(--site-width);
   margin: 0 auto;
@@ -181,3 +181,41 @@
   .article-nav { grid-template-columns: 1fr; }
   .nav-next { text-align: left; }
 }
+
+/* ---- 正文渲染元素（ox-hugo 输出全覆盖） ---- */
+.article-body h2 { font-size: 22px; margin: 36px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border-soft); }
+.article-body h3 { font-size: 18.5px; margin: 28px 0 12px; }
+.article-body h4 { font-size: 16.5px; margin: 24px 0 10px; }
+.article-body p { margin: 0 0 1em; }
+.article-body strong { font-weight: 600; }
+.article-body img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 1px solid var(--border-soft); }
+.article-body figcaption { font-size: 13.5px; color: var(--ink-secondary); text-align: center; margin: -8px 0 20px; }
+.article-body blockquote {
+  margin: 20px 0; padding: 8px 20px;
+  border-left: 3px solid var(--forest-primary);
+  color: var(--ink-secondary);
+  background: var(--paper-card);
+}
+.article-body hr { border: none; border-top: 1px solid var(--border-default); margin: 36px auto; width: 60%; }
+.article-body ul, .article-body ol { padding-left: 1.6em; margin: 0 0 1em; }
+.article-body li { margin: 4px 0; }
+.article-body table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 15px; display: block; overflow-x: auto; }
+.article-body th { font-family: var(--font-ui); font-size: 13.5px; letter-spacing: .04em; text-align: left; }
+.article-body th, .article-body td { padding: 8px 12px; border-bottom: 1px solid var(--border-default); }
+.article-body thead { border-bottom: 2px solid var(--border-default); }
+.article-body dl { margin: 16px 0; }
+.article-body dt { font-weight: 600; margin-top: 12px; }
+.article-body dd { margin: 4px 0 0 1.5em; color: var(--ink-secondary); }
+.article-body sup, .article-body sub { font-size: 75%; line-height: 0; }
+.article-body .footnotes { font-size: 14px; color: var(--ink-secondary); border-top: 1px solid var(--border-soft); margin-top: 32px; padding-top: 16px; }
+.article-body .footnotes hr { display: none; } /* goldmark 脚注自带 hr，与上方 border-top 双线冗余 */
+.article-body :not(.katex-display) > .katex { font-size: 1.05em; }
+.article-body .katex-display { margin: 24px 0; overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+/* Chroma 代码块（table 行号结构与普通结构都覆盖） */
+.article-body .highlight { margin: 20px 0; border: 1px solid var(--border-soft); border-radius: var(--radius-small); overflow: hidden; }
+.article-body .highlight pre { margin: 0; padding: 14px 16px; overflow-x: auto; font-size: 14px; line-height: 1.6; background: #f6f3ec; }
+.article-body .highlight table { display: table; width: 100%; border: none; margin: 0; font-size: 14px; }
+.article-body .highlight td { border: none; padding: 0; }
+.article-body .highlight .lnt, .article-body .highlight .ln { padding: 0 8px 0 12px; color: #a09a8c; white-space: pre; user-select: none; }
+.article-body code { background: var(--ivory); border: 1px solid var(--border-soft); border-radius: 2px; padding: 1px 5px; font-size: .88em; }
+.article-body .highlight code { background: none; border: none; padding: 0; }
