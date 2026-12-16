@@ -1,0 +1,183 @@
+/* Paper 文章页：版式骨架（渲染元素补全见 Task 9） */
+.article-page {
+  max-width: var(--site-width);
+  margin: 0 auto;
+  padding: 40px 24px 0;
+  position: relative;
+}
+
+.article {
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
+
+.article-head {
+  padding: 16px 0 28px;
+  border-bottom: 1px solid var(--border-default);
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.article-kicker {
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  color: var(--forest-primary);
+  margin-bottom: 12px;
+}
+
+.article-title {
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0 0 14px;
+}
+
+.article-meta {
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+.meta-sep { margin: 0 8px; opacity: .6; }
+
+.article-foot {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-default);
+}
+
+.article-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+
+.tag-chip {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--ink-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-small);
+  padding: 3px 10px;
+  text-decoration: none;
+}
+
+.tag-chip:hover {
+  color: var(--forest-link);
+  border-color: var(--forest-primary);
+  text-decoration: none;
+}
+
+.article-tip { text-align: center; margin-bottom: 36px; }
+
+.tip-toggle {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-small);
+  padding: 8px 18px;
+  cursor: pointer;
+  color: var(--ink-secondary);
+}
+
+.tip-toggle:hover { border-color: var(--forest-primary); color: var(--forest-link); }
+
+.tip-qr-codes {
+  justify-content: center;
+  gap: 28px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.tip-caption { font-size: 13.5px; color: var(--ink-secondary); width: 100%; }
+.tip-qr-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.tip-image { width: 140px; height: 140px; border: 1px solid var(--border-soft); }
+.tip-label { font-size: 13px; color: var(--ink-secondary); }
+
+.article-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.article-nav a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-small);
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+.article-nav .nav-label {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: var(--ink-secondary);
+}
+
+.article-nav .nav-title {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.article-nav a:hover { border-color: var(--forest-primary); text-decoration: none; }
+.nav-next { text-align: right; }
+
+/* TOC：桌面右浮动，≤1024px 折叠到正文前 */
+.article-toc {
+  position: absolute;
+  top: 56px;
+  right: 0;
+  width: 240px;
+}
+
+.toc-toggle {
+  display: none;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-small);
+  padding: 6px 12px;
+  cursor: pointer;
+  color: var(--ink-secondary);
+}
+
+.toc-content { font-size: 13.5px; }
+.toc-content ul { list-style: none; padding-left: 0; }
+.toc-content ul ul { padding-left: 14px; }
+.toc-content li { margin: 6px 0; }
+.toc-content a {
+  color: var(--ink-secondary);
+  font-family: var(--font-ui);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  padding-left: 10px;
+  display: block;
+}
+.toc-content a:hover { color: var(--forest-link); border-left-color: var(--forest-primary); }
+
+@media (max-width: 1280px) {
+  .article-toc { position: static; width: auto; margin: 0 auto; max-width: var(--content-width); padding: 0 0 16px; }
+  .toc-toggle { display: inline-flex; }
+  .toc-content.hidden { display: none; }
+}
+
+@media (max-width: 639px) {
+  .article-page { padding: 28px 20px 0; }
+  .article-nav { grid-template-columns: 1fr; }
+  .nav-next { text-align: left; }
+}

@@ -1,0 +1,80 @@
+{{ define "main" }}
+<div class="article-page">
+    <article class="article">
+        <header class="article-head">
+            {{ with .Params.categories }}
+            <p class="article-kicker">{{ range . }}{{ . }}{{ end }}</p>
+            {{ end }}
+            <h1 class="article-title">{{ .Title }}</h1>
+            <p class="article-meta">
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006年1月2日" }}</time>
+                {{ if .Site.Params.article.readingTime }}
+                <span class="meta-sep">·</span><span>{{ .ReadingTime }} 分钟</span>
+                {{ end }}
+                {{ if .Site.Params.article.wordcount }}
+                <span class="meta-sep">·</span><span>{{ .WordCount }} 字</span>
+                {{ end }}
+            </p>
+        </header>
+
+        <div class="article-body">
+            {{ .Content }}
+        </div>
+
+        <footer class="article-foot">
+            {{ with .Params.tags }}
+            <div class="article-tags">
+                {{ range . }}<a href="{{ "/tags/" | relURL }}{{ . | urlize }}/" class="tag-chip">#{{ . }}</a>{{ end }}
+            </div>
+            {{ end }}
+
+            {{ if .Site.Params.article.tip.enabled }}
+            <div class="article-tip">
+                <button class="tip-toggle" id="tip-toggle">
+                    <span class="tip-icon">☕</span>
+                    <span class="tip-text">赞赏</span>
+                </button>
+                <div class="tip-qr-codes" id="tip-qr-codes" style="display: none;">
+                    <p class="tip-caption">If you like it, buy me a coffee</p>
+                    <div class="tip-qr-item">
+                        <img src="{{ .Site.Params.article.tip.wechat | relURL }}" alt="WeChat" class="tip-image">
+                        <span class="tip-label">微信</span>
+                    </div>
+                    <div class="tip-qr-item">
+                        <img src="{{ .Site.Params.article.tip.alipay | relURL }}" alt="Alipay" class="tip-image">
+                        <span class="tip-label">支付宝</span>
+                    </div>
+                </div>
+            </div>
+            {{ end }}
+
+            <nav class="article-nav">
+                {{ with .PrevInSection }}
+                <a class="nav-prev" href="{{ .RelPermalink }}">
+                    <span class="nav-label">← 上一篇</span>
+                    <span class="nav-title">{{ .Title }}</span>
+                </a>
+                {{ end }}
+                {{ with .NextInSection }}
+                <a class="nav-next" href="{{ .RelPermalink }}">
+                    <span class="nav-label">下一篇 →</span>
+                    <span class="nav-title">{{ .Title }}</span>
+                </a>
+                {{ end }}
+            </nav>
+        </footer>
+    </article>
+
+    {{ $toc := .TableOfContents }}
+    {{ if and .Site.Params.article.toc (findRE "<li" $toc) }}
+    <aside class="article-toc" id="article-toc">
+        <button class="toc-toggle" id="toc-toggle" aria-label="切换目录">
+            <span class="toc-icon">≡</span><span class="toc-label">目录</span>
+        </button>
+        <div class="toc-content" id="toc-content">
+            {{ .TableOfContents }}
+        </div>
+    </aside>
+    {{ end }}
+</div>
+{{ end }}
