@@ -23,6 +23,7 @@ h4 是正文最深层级，字号仅比正文略小。
 \int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}
 \]
 ** 多行公式与矩阵
+# 等号必须写在公式行内（LaTeX 矩阵的换行 \\ 后直接续），独立 "=" 行会被 goldmark 解析成 setext H1、吞掉公式块——2026-12-17 Task 8 踩过。
 $$
 \begin{pmatrix} a & b \\ c & d \end{pmatrix}
 \begin{pmatrix} x \\ y \end{pmatrix} =
