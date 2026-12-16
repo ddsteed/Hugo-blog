@@ -1,0 +1,33 @@
+{{ define "main" }}
+<div class="archive-page">
+  <header class="archive-header">
+    <h1>{{ i18n "widget.archives.title" }}</h1>
+  </header>
+
+  {{ range $.Site.RegularPages.GroupByDate "2006" }}
+  {{ $yearPosts := slice }}
+  {{ range .Pages }}
+    {{ if not (partial "helper/is-gzh.html" .) }}
+      {{ $yearPosts = $yearPosts | append . }}
+    {{ end }}
+  {{ end }}
+  {{ if $yearPosts }}
+  <section class="archive-year">
+    <h2 class="year-title">{{ .Key }} <span class="year-count">{{ len $yearPosts }} 篇</span></h2>
+    <div class="year-posts">
+      {{ range $yearPosts }}
+      <article class="archive-post">
+        <a href="{{ .RelPermalink }}" class="archive-link">
+          <time class="archive-date" datetime="{{ .Date.Format "2006-01-02" }}">
+            {{ .Date.Format "1月2日" }}
+          </time>
+          <span class="archive-title">{{ .Title }}</span>
+        </a>
+      </article>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+  {{ end }}
+</div>
+{{ end }}

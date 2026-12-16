@@ -1,0 +1,66 @@
+/* Paper 归档/分类/标签/404/分页 */
+.archive-page, .list-page {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 40px 24px 0;
+}
+
+.archive-header { margin-bottom: 28px; padding-bottom: 16px; border-bottom: 1px solid var(--border-default); }
+.archive-header h1, .section-title { font-size: 24px; font-weight: 600; margin: 0; }
+
+.archive-year { margin-bottom: 28px; }
+.year-title {
+  font-size: 19px; font-weight: 600; color: var(--forest-primary);
+  display: flex; align-items: baseline; gap: 14px; margin: 0 0 12px;
+}
+.year-count { font-family: var(--font-ui); font-size: 13px; font-weight: 400; color: var(--ink-secondary); }
+.year-posts { display: flex; flex-direction: column; }
+.archive-post { padding: 10px 0; border-bottom: 1px solid var(--border-soft); }
+.archive-link { display: flex; align-items: baseline; gap: 16px; text-decoration: none; }
+.archive-date { font-family: var(--font-ui); font-size: 13.5px; color: var(--ink-secondary); min-width: 64px; }
+.archive-title { font-family: var(--font-body); font-size: 16.5px; color: var(--ink-primary); }
+.archive-link:hover .archive-title { color: var(--forest-link); }
+
+.list-header { margin-bottom: 24px; }
+.section-description { color: var(--ink-secondary); font-size: 15.5px; }
+.taxonomy-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.taxonomy-item { border: 1px solid var(--border-soft); border-radius: var(--radius-small); }
+.taxonomy-link { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 16px; text-decoration: none; }
+.taxonomy-title { font-size: 16px; font-weight: 600; color: var(--ink-primary); margin: 0; }
+.taxonomy-count { font-family: var(--font-ui); font-size: 13px; color: var(--ink-secondary); }
+.taxonomy-link:hover { border-color: var(--forest-primary); }
+.post-preview { border-bottom: 1px solid var(--border-soft); }
+.post-link { display: block; padding: 16px 0; text-decoration: none; color: inherit; }
+.post-title { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
+.post-link:hover .post-title { color: var(--forest-link); }
+.post-date { font-family: var(--font-ui); font-size: 13px; color: var(--ink-secondary); }
+
+.pagination {
+  display: flex; justify-content: center; gap: 8px;
+  margin-top: 32px; font-family: var(--font-ui); font-size: 14px;
+}
+.pagination a, .pagination span { padding: 6px 12px; border: 1px solid var(--border-soft); border-radius: var(--radius-small); color: var(--ink-secondary); text-decoration: none; }
+.pagination .current { background: var(--forest-primary); color: #fff; border-color: var(--forest-primary); }
+.pagination a:hover { border-color: var(--forest-primary); color: var(--forest-link); }
+
+.error-page { text-align: center; padding: 72px 20px; }
+.error-title { font-size: 72px; color: var(--forest-primary); line-height: 1; margin-bottom: 12px; }
+.error-message { color: var(--ink-secondary); font-size: 17px; margin-bottom: 24px; }
+.error-link { color: var(--forest-link); }
+
+@media (max-width: 639px) {
+  .archive-page, .list-page { padding: 28px 20px 0; }
+  .taxonomy-list { grid-template-columns: 1fr; }
+}
+
+/* 搜索页（Stack search.json + 自建前端，样式归 paper） */
+.search-form { max-width: var(--content-width); margin: 0 auto; padding: 40px 24px 0; }
+.search-form p { margin: 0 0 12px; }
+.search-form input { font-family: var(--font-ui); font-size: 16px; width: 100%; padding: 12px 16px; border: 1px solid var(--border-default); border-radius: var(--radius-small); background: var(--paper-card); color: var(--ink-primary); }
+.search-form input:focus { outline: none; border-color: var(--forest-primary); }
+.search-form button { display: inline-flex; align-items: center; padding: 10px 20px; background: var(--forest-primary); color: #fff; border: none; border-radius: var(--radius-small); cursor: pointer; }
+.search-form button:hover { background: var(--forest-deep); }
+.search-form button svg { width: 18px; height: 18px; }
+.search-result { max-width: var(--content-width); margin: 0 auto; padding: 24px; }
+/* Stack search.tsx 以 hidden class 切换结果显隐（study main.css 同款） */
+.hidden { display: none; }

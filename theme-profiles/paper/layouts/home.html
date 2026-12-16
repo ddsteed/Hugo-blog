@@ -24,7 +24,7 @@
             {{ $pages := where .Site.RegularPages "Type" "post" }}
             {{ $recent := slice }}
             {{ range $pages }}
-                {{ if not (hasPrefix .Title "公众号：") }}
+                {{ if not (partial "helper/is-gzh.html" .) }}
                     {{ $recent = $recent | append . }}
                 {{ end }}
             {{ end }}

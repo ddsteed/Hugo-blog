@@ -134,7 +134,7 @@
 .article-nav a:hover { border-color: var(--forest-primary); text-decoration: none; }
 .nav-next { text-align: right; }
 
-/* TOC：桌面右浮动，≤1024px 折叠到正文前 */
+/* TOC：桌面右浮动，≤1280px 折叠到正文前 */
 .article-toc {
   position: absolute;
   top: 56px;

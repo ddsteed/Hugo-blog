@@ -1,0 +1,5 @@
+{{/* 公众号文判据：标题前缀 OR gzh=true 参数（F1 2026-12-17 决策） */}}
+{{ $isGzh := false }}
+{{ if hasPrefix .Title "公众号：" }}{{ $isGzh = true }}{{ end }}
+{{ with .Params.gzh }}{{ if . }}{{ $isGzh = true }}{{ end }}{{ end }}
+{{ return $isGzh }}
