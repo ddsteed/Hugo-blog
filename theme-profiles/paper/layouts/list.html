@@ -29,14 +29,18 @@
     </div>
     {{ else }}
     {{/* Taxonomy term page (e.g., /tags/thinking/, /categories/education/) or section pages */}}
+    {{/* 先过滤 gzh 再分页：.Paginator 不能携带过滤集合（Hugo 文档），
+       且逐页过滤会让各页条数参差（如 education 63 篇分 7 页、首页全 gzh 被滤空），
+       故用 .Paginate 过滤后集合（文档推荐的灵活 API） */}}
     {{ $normal := slice }}
     {{ range .Pages }}
         {{ if not (partial "helper/is-gzh.html" .) }}
             {{ $normal = $normal | append . }}
         {{ end }}
     {{ end }}
+    {{ $pag := .Paginate $normal }}
     <div class="posts-list">
-        {{ range $normal }}
+        {{ range $pag.Pages }}
         <article class="post-preview">
             <a href="{{ .RelPermalink }}" class="post-link">
                 <h2 class="post-title">{{ .Title }}</h2>
@@ -47,6 +51,8 @@
         </article>
         {{ end }}
     </div>
+
+    {{ partial "helper/paginator.html" . }}
     {{ end }}
 </div>
 {{ end }}

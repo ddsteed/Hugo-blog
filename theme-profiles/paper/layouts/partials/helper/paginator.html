@@ -6,10 +6,20 @@
 
   {{ $pages := .Paginator.Pagers }}
   {{ $gap := false }}
+  {{/* 当前页码：本 Hugo 版本 .Paginator 无 PageNumber 方法
+     （term 页报 "can't evaluate field PageNumber in type *page.Paginator"），
+     只能从相邻 Pager（Prev/Next，均有 PageNumber）反推，
+     .current 判断用整数比较，不用 eq . .Paginator（类型不同恒 false） */}}
+  {{ $cur := 1 }}
+  {{ with .Paginator.Prev }}
+    {{ $cur = add .PageNumber 1 }}
+  {{ else }}
+    {{ with .Paginator.Next }}{{ $cur = sub .PageNumber 1 }}{{ end }}
+  {{ end }}
   {{ range $pages }}
-    {{ if eq . .Paginator }}
+    {{ if eq .PageNumber $cur }}
       <span class="current">{{ .PageNumber }}</span>
-    {{ else if or (and (ge .PageNumber (sub .Paginator.PageNumber 2)) (le .PageNumber (add .Paginator.PageNumber 2))) (or (eq .PageNumber 1) (eq .PageNumber $pages.Len)) }}
+    {{ else if or (and (ge .PageNumber (sub $cur 2)) (le .PageNumber (add $cur 2))) (or (eq .PageNumber 1) (eq .PageNumber (len $pages))) }}
       <a href="{{ .URL }}">{{ .PageNumber }}</a>
     {{ else }}
       {{ if not $gap }}
