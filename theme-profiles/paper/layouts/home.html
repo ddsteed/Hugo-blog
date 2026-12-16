@@ -1,0 +1,56 @@
+{{ define "main" }}
+<div class="home-page">
+    <section class="home-hero">
+        <div class="hero-inner">
+            <p class="hero-kicker">PHYSICS · EDUCATION · AI</p>
+            <h1 class="hero-title">点点马的逍遥港</h1>
+            <p class="hero-subtitle">在思想的航程中，记录值得停留的风景。</p>
+            <div class="hero-rule" aria-hidden="true"><span class="hero-mark">⚓</span></div>
+        </div>
+    </section>
+
+    <div class="home-container">
+        <section class="home-intro">
+            <p class="intro-kicker">ABOUT THIS HARBOUR</p>
+            <p class="intro-text">
+                一个自由自在的狐狸驻留的港口：F-Ai 工作室联合创始人，物理学博士与教授，
+                在物理、教育与 AI 之间记录思考。
+            </p>
+        </section>
+
+        <section class="home-posts">
+            <p class="posts-kicker">RECENT POSTS</p>
+            <h2 class="posts-title">最近的文字</h2>
+            {{ $pages := where .Site.RegularPages "Type" "post" }}
+            {{ $recent := slice }}
+            {{ range $pages }}
+                {{ if not (hasPrefix .Title "公众号：") }}
+                    {{ $recent = $recent | append . }}
+                {{ end }}
+            {{ end }}
+            <div class="post-list">
+                {{ range first 10 $recent }}
+                <article class="post-entry">
+                    <a href="{{ .RelPermalink }}" class="entry-link">
+                        <time class="entry-date" datetime="{{ .Date.Format "2006-01-02" }}">
+                            {{ .Date.Format "Jan 02 · 2006" }}
+                        </time>
+                        <h3 class="entry-title">{{ .Title }}</h3>
+                        {{ with .Description }}
+                        <p class="entry-summary">{{ . }}</p>
+                        {{ end }}
+                        <p class="entry-meta">
+                            {{ with .Params.categories }}{{ range . }}<span class="entry-cat">{{ . }}</span>{{ end }}{{ end }}
+                            <span class="entry-reading">{{ .ReadingTime }} min</span>
+                        </p>
+                    </a>
+                </article>
+                {{ end }}
+            </div>
+            <div class="home-archive-link">
+                <a href="/archive/">全部文章与归档 →</a>
+            </div>
+        </section>
+    </div>
+</div>
+{{ end }}
