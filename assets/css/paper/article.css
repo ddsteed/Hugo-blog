@@ -213,7 +213,7 @@
 .article-body .katex-display { margin: 24px 0; overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
 /* Chroma 代码块（table 行号结构与普通结构都覆盖） */
 .article-body .highlight { margin: 20px 0; border: 1px solid var(--border-soft); border-radius: var(--radius-small); overflow: hidden; }
-.article-body .highlight pre { margin: 0; padding: 14px 16px; overflow-x: auto; font-size: 14px; line-height: 1.6; background: #f6f3ec; }
+.article-body .highlight pre { margin: 0; padding: 14px 16px; overflow-x: auto; font-size: 14px; line-height: 1.6; } /* 背景留给 chroma.css monokai 深底（终审 C1） */
 .article-body .highlight table { display: table; width: 100%; border: none; margin: 0; font-size: 14px; }
 .article-body .highlight td { border: none; padding: 0; }
 .article-body .highlight .lnt, .article-body .highlight .ln { padding: 0 8px 0 12px; color: #a09a8c; white-space: pre; user-select: none; }

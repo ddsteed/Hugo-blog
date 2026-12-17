@@ -17,6 +17,18 @@
             </p>
         </header>
 
+        {{ $toc := .TableOfContents }}
+        {{ if and .Site.Params.article.toc (findRE "<li" $toc) }}
+        <aside class="article-toc" id="article-toc">
+            <button class="toc-toggle" id="toc-toggle" aria-label="切换目录">
+                <span class="toc-icon">≡</span><span class="toc-label">目录</span>
+            </button>
+            <div class="toc-content" id="toc-content">
+                {{ .TableOfContents }}
+            </div>
+        </aside>
+        {{ end }}
+
         <div class="article-body">
             {{ .Content }}
         </div>
@@ -64,17 +76,5 @@
             </nav>
         </footer>
     </article>
-
-    {{ $toc := .TableOfContents }}
-    {{ if and .Site.Params.article.toc (findRE "<li" $toc) }}
-    <aside class="article-toc" id="article-toc">
-        <button class="toc-toggle" id="toc-toggle" aria-label="切换目录">
-            <span class="toc-icon">≡</span><span class="toc-label">目录</span>
-        </button>
-        <div class="toc-content" id="toc-content">
-            {{ .TableOfContents }}
-        </div>
-    </aside>
-    {{ end }}
 </div>
 {{ end }}
