@@ -1,6 +1,5 @@
 /* Paper 主入口 — css.Build 递归打包 */
 @import "@fontsource-variable/noto-serif-sc/wght.css";
-@import "@fontsource-variable/source-serif-4/wght.css";
 @import "@fontsource-variable/geist/wght.css";
 @import "./tokens.css";
 @import "./typography.css";
