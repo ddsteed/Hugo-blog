@@ -31,16 +31,12 @@ body { margin: 0; }
 }
 
 .site-brand .brand-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-small);
-  background: var(--forest-deep);
-  color: var(--paper-on-dark);
-  font-size: 17px;
-  font-weight: 600;
+  display: block;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 30%;
 }
 
 .site-brand .brand-text {
