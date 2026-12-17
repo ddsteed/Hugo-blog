@@ -8,7 +8,7 @@ Personal blog built with [Hugo](https://gohugo.io/) using the [Stack theme](http
 
 **Working Directory**: `/Users/fengh/Documents/RDS/BLOG/hugo` is a symlink to `hugo.stack/`
 
-**Current Theme**: study (温暖的书房 / Warm Study)
+**Current Theme**: paper (lizheng.ai 纸书风 / Paper Restyle, light-only)
 
 ---
 
@@ -22,7 +22,7 @@ This project uses a custom theme switching system that allows quick configuratio
 
 # Switch themes
 ./theme-select dark-blue    # Full style configuration
-./theme-select study     # Warm study (current)
+./theme-select paper      # Paper restyle (current); ./theme-select study 回滚
 ```
 
 **Important**: When making configuration changes, edit `theme-profiles/<theme>/config.toml`, then run `./theme-select <theme>` to apply. Do not edit the root `hugo.toml` directly as it will be overwritten.
@@ -81,11 +81,12 @@ Posts are exported from `content-org/all-posts-*.org` files. Each Org file can c
 ### 公众号文章约定
 
 - 标题以「公众号：」开头（全角冒号）的文章，自动从**首页**（`layouts/home.html`）、**归档页**（`layouts/archives.html`）、**分类/标签/post 列表页**（`layouts/list.html`，含索引页计数）隐藏，并集中收录在 `/gzh/` 专门页面（`layouts/gzh.html`，按年时间线，菜单 weight 35）。
-- 判据只认标题前缀，不依赖 front matter 字段（文章由 ox-hugo 导出，禁止批量改 `content/post/` front matter）。
-- 新发文章只要标题带此前缀，即自动进入 `/gzh/`，无需改模板。
+- 判据（双通道，2026-12-17 F1 定）：标题前缀「公众号：」（全角冒号）**或** front matter `gzh = true`。判据实现在 `partials/helper/is-gzh.html`（paper profile）。文章由 ox-hugo 导出，禁止批量改 `content/post/` front matter。
+- 新发文章只要标题带前缀（或 front matter 带字段），即自动进入 `/gzh/`，无需改模板。
 - RSS 有意保留公众号文章不过滤（订阅渠道收全文）。
-- 误用半角冒号「公众号:」的文章会被漏收（仍出现在首页/归档），发文时注意用全角冒号。
-- 相关母本文件：`theme-profiles/study/layouts/{home,archives,gzh}.html`、`theme-profiles/study/config.toml`、`content/gzh/_index.md`。
+- 误用半角冒号「公众号:」且无 `gzh = true` 的文章会被漏收（仍出现在首页/归档），发文时注意。
+- 行内公式用 `\(...\)` 不用单 `$...$`：KaTeX 按需门控只探测 `$$`/`\[`/`\(` 三种定界符，单 `$` 文章会静默不加载公式渲染（逃生通道：front matter `math = true`）。
+- 相关母本文件：`theme-profiles/paper/layouts/{home,archives,gzh,list}.html`、`theme-profiles/paper/config.toml`、`content/gzh/_index.md`。
 
 ---
 
@@ -100,9 +101,12 @@ theme-profiles/
 ├── dark-blue/
 │   ├── config.toml    # Full configuration with [params.style]
 │   └── layouts/       # Custom layouts
-└── study/             # Current theme
-    ├── config.toml    # Minimal configuration
-    └── layouts/       # Custom layouts
+├── study/             # Warm study (rollback target)
+│   ├── config.toml    # Minimal configuration
+│   └── layouts/       # Custom layouts
+└── paper/             # Current theme: lizheng.ai 纸书风
+    ├── config.toml    # light-only, monokai, KaTeX on-demand
+    └── layouts/       # Custom layouts (正源；根 layouts/ 为同步产物)
 ```
 
 ### Configuration Files
@@ -116,10 +120,12 @@ The root `hugo.toml` is auto-generated from the active theme profile. When switc
 
 ### Current Configuration
 
-**Theme**: study
-- **Colors**: Default Stack theme
-- **Dark mode**: Auto (follows system)
-- **Code highlighting**: monokai
+**Theme**: paper (lizheng.ai 纸书风)
+- **Colors**: 米纸底 + 森林绿 accent（tokens.css 21 token）
+- **Dark mode**: light-only（纸书风定稿，不随系统）
+- **Code highlighting**: monokai（深底代码块）
+- **Fonts**: Noto Serif SC variable（unicode-range 切片懒加载）+ Geist UI + JetBrains Mono
+- **KaTeX**: 按需加载（正文探测 $$/\[/\( 定界符；页级 `math = true` 强制开启）
 - **Pagination**: 10 posts per page
 
 ---

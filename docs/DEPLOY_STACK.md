@@ -3,7 +3,7 @@
 ## 当前状态
 
 - **主题**: Stack Theme (v3)
-- **当前样式**: study (温暖的书房)
+- **当前样式**: paper (lizheng.ai 纸书风, light-only)；回滚 `./theme-select study`
 - **配置方式**: 单文件 `hugo.toml`（通过主题切换系统管理）
 - **颜色模式**: 自动跟随系统（无手动切换按钮）
 - **代码高亮**: monokai
@@ -63,14 +63,20 @@ hugo --minify
 
 ## 部署步骤
 
-```bash
-# 清理旧输出
-rm -rf public/
+部署目标：GitHub Pages 用户仓库 `ddsteed/ddsteed.github.io`（本地副本 `../ddsteed.github.io/`，push 即发布）。
 
-# 构建生产版本
+```bash
+# 1. 清理旧输出并构建
+rm -rf public/
 hugo --minify
 
-# 部署 public/ 目录到服务器
+# 2. 同步到部署仓库（保护 CNAME 与 .git；--delete 清掉旧主题产物）
+rsync -a --delete --exclude=/CNAME --exclude=/.git/ public/ ../ddsteed.github.io/
+
+# 3. 提交并 push（push 后 GitHub Pages 自动发布，约 1-2 分钟生效）
+cd ../ddsteed.github.io && git add -A && git commit -m "update on $(date)" && git push github master
+
+# 4. 线上抽查首页 + 文章页
 ```
 
 ---
