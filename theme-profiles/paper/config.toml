@@ -174,3 +174,15 @@ defaultContentLanguage = "zh-cn"
     tabWidth = 4
     style = "monokai"
     lineNoStart = 1
+
+# ------------------------------------------------------------------------------
+# KaTeX 按需加载——已知缺口（2026-12-17 Task 12 审查记录）
+# ------------------------------------------------------------------------------
+# 门控实现见 theme-profiles/paper/layouts/partials/head/head.html：
+# 探测正文中的 $$、\[、\( 三种定界符，或文章显式 math=true，才注入 KaTeX。
+# 已知缺口：单 $...$ 行内公式不在探测范围内——只含单 $ 公式的文章，
+# .Content 中不出现 $$、\[、\( 任何一种标记，探测必然落空。
+# 影响：未来只有单 $...$ 行内公式的文章会静默不加载 KaTeX，公式显示为原始文本。
+# 逃生通道：给该文章 front matter 加 math = true，即可强制加载 KaTeX；
+# auto-render 的定界符列表含单 $（footer/custom.html），此时单 $ 公式可正常渲染。
+

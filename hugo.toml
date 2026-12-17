@@ -1,5 +1,5 @@
 # ==============================================================================
-# 温暖的书房 (Warm Study) 主题配置
+# Paper 主题配置（lizheng.ai 风格：森林绿×米纸×衬线）
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
@@ -107,12 +107,13 @@ defaultContentLanguage = "zh-cn"
     subtitle = "Old Fashion Man"
     avatar = "/img/fox.png"
     compact = false
-    bio = ["F-Ai 工作室联合创始人", "物理学博士/教授", "自由自在的狐狸"]
+    bio = ["F-Ai 工作室联合创始人", "物理学博士/教授", "自由自在的鸟"]
 
   # 文章页面配置
   [params.article]
     headingAnchor = false
-    math = true
+    # KaTeX 按需加载：模板自动探测正文公式定界符（head/footer partial），此项不再全局强制
+    math = false
     toc = true
     readingTime = true
     wordcount = true
@@ -141,7 +142,7 @@ defaultContentLanguage = "zh-cn"
   # 颜色主题切换
   [params.colorScheme]
     toggle = false
-    default = "auto"
+    default = "light"
 
 # ------------------------------------------------------------------------------
 # Markdown 渲染配置
@@ -173,3 +174,15 @@ defaultContentLanguage = "zh-cn"
     tabWidth = 4
     style = "monokai"
     lineNoStart = 1
+
+# ------------------------------------------------------------------------------
+# KaTeX 按需加载——已知缺口（2026-12-17 Task 12 审查记录）
+# ------------------------------------------------------------------------------
+# 门控实现见 theme-profiles/paper/layouts/partials/head/head.html：
+# 探测正文中的 $$、\[、\( 三种定界符，或文章显式 math=true，才注入 KaTeX。
+# 已知缺口：单 $...$ 行内公式不在探测范围内——只含单 $ 公式的文章，
+# .Content 中不出现 $$、\[、\( 任何一种标记，探测必然落空。
+# 影响：未来只有单 $...$ 行内公式的文章会静默不加载 KaTeX，公式显示为原始文本。
+# 逃生通道：给该文章 front matter 加 math = true，即可强制加载 KaTeX；
+# auto-render 的定界符列表含单 $（footer/custom.html），此时单 $ 公式可正常渲染。
+
