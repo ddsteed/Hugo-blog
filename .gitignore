@@ -16,4 +16,5 @@
 /content-org/ltximg
 /static/ltximg
 /static/fonts
+/assets/jsconfig.json
 node_modules/
