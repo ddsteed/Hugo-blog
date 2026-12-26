@@ -14,7 +14,7 @@ CLOSED: [2026-12-26 Sat 11:08]
 
 #+attr_org: :width 500
 #+attr_html: :width 80% :align center
-[[file:~/Documents/RDS/BLOG/hugo/static/img/guheng-wood.jpeg]]
+[[file:~/Documents/RDS/BLOG/hugo/static/img/guheng-wood.jpg]]
 
 ---
 
